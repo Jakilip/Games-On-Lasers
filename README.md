@@ -5,7 +5,7 @@
     Games On Lasers - GOL
 </h1>
 
-A C++ library for easily writing interactive laser control software - designed for game development.
+An open source C++ library for easy creation of games played on a laser projector via ILDA
 
 <br>
 <br>
