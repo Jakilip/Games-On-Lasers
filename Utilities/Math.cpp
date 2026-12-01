@@ -6,16 +6,28 @@
 
 namespace GOL {
 
-float distance(const Vec2F& a, const Vec2F& b) {
+float distance(Vec2F a, Vec2F b) {
     return std::hypot(a.x - b.x, a.y - b.y);
 }
 
-float angleTo(const Vec2F& observer, const Vec2F& target) {
+float angleTo(Vec2F observer, Vec2F target) {
     float angle = std::atan2(target.y - observer.y,
                              target.x - observer.x)
                   * (180.0f / static_cast<float>(M_PI));
 
     return angle < 0.0f ? angle + 360.0f : angle;
+}
+
+Vec2F rotatedVector(Vec2F vector, float angle) {
+    const float c = std::cos(angle);
+    const float s = std::sin(angle);
+    return { vector.x * c - vector.y * s,
+             vector.x * s + vector.y * c };
+}
+
+Vec2F moveVector(float distance, float angle) {
+    return { std::cos(angle) * distance,
+             std::sin(angle) * distance };
 }
 
 std::vector<Line> makeCircle(Vec2F size, int linesToUse) {

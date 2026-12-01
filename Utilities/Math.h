@@ -12,10 +12,15 @@ bool pointsAreEqual(const Vec2<T>& a, const Vec2<T>& b) {
 }
 
 /// @returns distance from point a to point b
-float distance(const Vec2F& a, const Vec2F& b);
+float distance(Vec2F a, Vec2F b);
 
-/// @returns angle from observer to target IN DEGREES!! Range [0-360]
-float angleTo(const Vec2F& observer, const Vec2F& target);
+/// @returns angle from observer to target IN DEGREES!!
+float angleTo(Vec2F observer, Vec2F target);
+
+/// @returns A copy of provided vector rotated by the provided angle IN DEGREES!!
+Vec2F rotatedVector(Vec2F vector, float angle);
+
+Vec2F moveVector(float distance, float angle);
 
 /// @returns a collection of lines creating a circle
 std::vector<Line> makeCircle(Vec2F size, int linesToUse = 64);

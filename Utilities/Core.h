@@ -62,9 +62,9 @@ inline std::ostream& operator << (std::ostream& os, Color v) { return os << stat
 struct Line {
     Vec2F start, end;
 
-    [[nodiscard]] bool isPoint() const { return start == end; }
+    [[nodiscard]] constexpr bool isPoint() const { return start == end; }
 
-    Line(Vec2F start, Vec2F end) : start(start), end(end) {};
+    constexpr Line(Vec2F start, Vec2F end) : start(start), end(end) {};
     Line() = default;
 };
 
@@ -78,6 +78,10 @@ constexpr float PI = 3.14159265359f;
 constexpr float CanvasSize = 1000.f;
 constexpr float CanvasHalf = CanvasSize / 2.f;
 constexpr Vec2F CanvasCenter = {CanvasSize/2.f, CanvasSize/2.f};
+constexpr Line CanvasTopBound = {{0.f, CanvasSize}, {CanvasSize, CanvasSize}};
+constexpr Line CanvasBottomBound = {{0.f, 0.f}, {CanvasSize, 0.f}};
+constexpr Line CanvasLeftBound = {{0.f, 0.f}, {0.f, CanvasSize}};
+constexpr Line CanvasRightBound = {{CanvasSize, 0.f}, {CanvasSize, CanvasSize}};
 
 constexpr Color Blank = {0, 0, 0, 0};
 constexpr Color White = {255, 255, 255};

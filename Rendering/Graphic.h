@@ -53,7 +53,7 @@ public:
     /// Loads the Graphic from an ILDA file (.ild). If the file contains multiple frames, you can pick a specific frame to load.
     /// @param frameIndex Optionally, which frame from the file to load as an Graphic.
     /// @return True on success, False on failure.
-    bool loadFromFile(const std::string& filePath, unsigned frameIndex = 0);
+    bool loadFromFile(const std::string& filePath, unsigned frameIndex = 0, unsigned blankShift = 0);
 
     /// Saves the graphic into an ILDA file (.ild)
     /// @return True on success, False on failure.

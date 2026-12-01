@@ -71,6 +71,8 @@ public:
 
     /// Constructs an Object and sets a source Graphic right away
     Object(const Graphic& sourceGraphic);
+
+    Object() = default;
 };
 
 }
