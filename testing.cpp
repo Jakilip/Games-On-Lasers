@@ -243,16 +243,16 @@ int main() {
     projector.setFramerate(50);
     projector.setScanrate(15000);
 
-    playerGraphic.loadFromFile("playerShip.ild", 0, 5);
+    playerGraphic.loadFromFile("playerShip.ild", 0);
     playerGraphic.setColor(playerColor, 0);
 
     bulletGraphic.addLine({{0.f, 0.f}, {0.f, 0.f}}, 0);
     bulletGraphic.setColor(bulletColor, 0);
 
-    asteroidGraphic.loadFromFile("asteroid.ild", 0, 5);
+    asteroidGraphic.loadFromFile("asteroid.ild", 0);
     asteroidGraphic.setColor(asteroidColor, 0);
 
-    ufoGraphic.loadFromFile("ufoShip.ild", 0, 5);
+    ufoGraphic.loadFromFile("ufoShip.ild", 0);
     ufoGraphic.setColor(ufoColor, 0);
 
     for(int i = 0; i < contrManager.getControllerCount(); i++) {

@@ -1,15 +1,15 @@
 #pragma once
 
-#include "DACs/HeliosDAC/HeliosDac.h"
+#include "GOL/DACs/HeliosDAC/HeliosDac.h"
 
-#include "Input/Controller.h"
+#include "GOL/Input/Controller.h"
 
-#include "Utilities/Core.h"
-#include "Utilities/Math.h"
-#include "Utilities/Timer.h"
-#include "Utilities/Collisions.h"
-#include "Utilities/Random.h"
+#include "GOL/Utilities/Core.h"
+#include "GOL/Utilities/Math.h"
+#include "GOL/Utilities/Timer.h"
+#include "GOL/Utilities/Collisions.h"
+#include "GOL/Utilities/Random.h"
 
-#include "Rendering/Graphic.h"
-#include "Rendering/Object.h"
-#include "Rendering/Projector.h"
+#include "GOL/Rendering/Graphic.h"
+#include "GOL/Rendering/Object.h"
+#include "GOL/Rendering/Projector.h"

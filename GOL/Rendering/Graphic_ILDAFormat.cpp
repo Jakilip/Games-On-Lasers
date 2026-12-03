@@ -211,11 +211,7 @@ Graphic buildGraphic(const std::vector<IldaPoint>& points, bool colorsDefined) {
 }
 }
 
-/// blankShift compensates for software that writes the blanking bit and color blankShift points later than the
-/// position they belong to (blanking delay). Each point's position is read from its own record, but its status and
-/// color are read from the record blankShift points further on. The last points reuse the attributes of the final
-/// record. 0 reads the file exactly as the spec says. LaserShowGen needs 5.
-bool Graphic::loadFromFile(const std::string& filePath, unsigned frameIndex, unsigned blankShift) {
+bool Graphic::loadFromFile(const std::string& filePath, unsigned frameIndex) {
     auto fail = [&](const std::string& reason) {
         std::cerr << "Graphic: failed to load " << filePath << ": " << reason << "\n";
         return false;
@@ -282,21 +278,18 @@ bool Graphic::loadFromFile(const std::string& filePath, unsigned frameIndex, uns
         std::vector<IldaPoint> points;
         points.reserve(count);
 
-        for (size_t i = 0; i < count; ++i) {
-            const uint8_t* positionRecord = record + i * recSize;
-            const uint8_t* attributeRecord = record + std::min<size_t>(i + blankShift, count - 1) * recSize;
-
+        for (size_t i = 0; i < count; ++i, record += recSize) {
             IldaPoint point;
-            point.x = getI16(positionRecord);
-            point.y = getI16(positionRecord + 2);
+            point.x = getI16(record);
+            point.y = getI16(record + 2);
 
             // 3D formats carry a z value after y, it is skipped
             const size_t statusOffset = is3DFormat(format) ? 6 : 4;
 
             // The last point bit is ignored, the record count already tells where the frame ends
-            point.blanked = (attributeRecord[statusOffset] & StatusBlanking) != 0;
+            point.blanked = (record[statusOffset] & StatusBlanking) != 0;
 
-            const uint8_t* colorBytes = attributeRecord + statusOffset + 1;
+            const uint8_t* colorBytes = record + statusOffset + 1;
             if (point.blanked) {
                 point.color = Black; // blanking takes precedence over any color information
             }

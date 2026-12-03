@@ -51,9 +51,10 @@ public:
     void setColor(Color color, unsigned colorChannel);
 
     /// Loads the Graphic from an ILDA file (.ild). If the file contains multiple frames, you can pick a specific frame to load.
+    /// There are a few specific rules on how ILDA files are interpreted as GOL graphics, you can read all of them in the GOL documentation.
     /// @param frameIndex Optionally, which frame from the file to load as an Graphic.
     /// @return True on success, False on failure.
-    bool loadFromFile(const std::string& filePath, unsigned frameIndex = 0, unsigned blankShift = 0);
+    bool loadFromFile(const std::string& filePath, unsigned frameIndex = 0);
 
     /// Saves the graphic into an ILDA file (.ild)
     /// @return True on success, False on failure.
